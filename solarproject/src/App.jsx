@@ -16,6 +16,7 @@ const monthNames = {
     ur: ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"],
 };
 
+
 const translations = {
     en: {
         title: "Enter 12 Monthly Units",
