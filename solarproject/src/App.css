@@ -1,0 +1,359 @@
+/* Reset & base layout */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#root,
+.app {
+    height: 100%;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Flexbox layout to push footer to bottom */
+.app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Theme variables */
+:root {
+    --bg-color: #f5f7fa;
+    --text-color: #222;
+    --primary: #006aff;
+    --container-bg: #ffffff;
+    --input-border: #ccc;
+    --result-color: #ff6600;
+    --capacity-color: #28a745;
+}
+
+body.dark {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --container-bg: #1e1e1e;
+    --input-border: #444;
+    --result-color: #ffa94d;
+    --capacity-color: #74d680;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--container-bg);
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--input-border);
+    position: relative;
+    z-index: 5;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.title {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* Back button */
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+    .back-btn:hover {
+        background: rgba(0, 0, 0, 0.05);
+    }
+
+body.dark .back-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Controls (language/dark mode) */
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.toggle-btn {
+    padding: 5px 12px;
+    font-size: 0.9rem;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.switch-wrapper {
+    background: #ddd;
+    padding: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+body.dark .switch-wrapper {
+    background: #444;
+}
+
+.switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--text-color);
+}
+
+/* Start screen */
+.mode-select {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+    .mode-select h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+.mode-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.mode-btn {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 18px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+    .mode-btn:hover {
+        background: #0051cc;
+    }
+
+/* Language buttons at top of mode screen (optional if still used) */
+.lang-top-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.lang-btn {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    border: 1px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+    .lang-btn.active {
+        background: var(--primary);
+        color: white;
+    }
+
+/* Form & inputs */
+.main {
+    flex: 1;
+    padding: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+    .main h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+.inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+    .inputs input {
+        padding: 10px;
+        border: 1px solid var(--input-border);
+        border-radius: 6px;
+        font-size: 1rem;
+        background: var(--container-bg);
+        color: var(--text-color);
+    }
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+    .submit-btn:hover {
+        background: #0051cc;
+    }
+
+/* Output results */
+.results {
+    margin-top: 30px;
+    background: rgba(0, 123, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--input-border);
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+    .item .value {
+        font-weight: bold;
+        font-size: 1.2rem;
+        color: var(--result-color);
+    }
+
+        .item .value.green {
+            color: var(--capacity-color);
+        }
+
+/* Footer */
+.footer {
+    padding: 15px 20px;
+    text-align: center;
+    background: var(--container-bg);
+    color: var(--text-color);
+    border-top: 1px solid var(--input-border);
+}
+
+/* RTL support */
+.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Background stars/suns */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star,
+.sun {
+    position: absolute;
+    opacity: 0.5;
+    will-change: transform;
+    border-radius: 50%;
+}
+
+.star {
+    width: 12px;
+    height: 12px;
+    background: white;
+    animation: float 20s infinite ease-in-out;
+}
+
+.sun {
+    width: 18px;
+    height: 18px;
+    background: gold;
+    animation: float 25s infinite linear;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-100vh);
+        opacity: 0.2;
+    }
+}
+
+/* Appliance placeholder */
+.appliance-placeholder {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .inputs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mode-btn {
+        flex: 1 1 100%;
+    }
+
+    .title {
+        font-size: 1.2rem;
+    }
+
+    .toggle-btn {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+    }
+
+    .switch {
+        width: 24px;
+        height: 24px;
+    }
+}

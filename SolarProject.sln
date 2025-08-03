@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36202.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "solarproject", "SolarProject\solarproject.esproj", "{F0628658-E762-F66F-2049-A34D3A320AB8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F0628658-E762-F66F-2049-A34D3A320AB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F0628658-E762-F66F-2049-A34D3A320AB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F0628658-E762-F66F-2049-A34D3A320AB8}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{F0628658-E762-F66F-2049-A34D3A320AB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F0628658-E762-F66F-2049-A34D3A320AB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F0628658-E762-F66F-2049-A34D3A320AB8}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E7AD5AFB-89F2-49B9-A78C-ED0FAF0C8F77}
+	EndGlobalSection
+EndGlobal
